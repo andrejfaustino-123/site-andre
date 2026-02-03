@@ -1,0 +1,129 @@
+:root {
+    --blue: #007bff;
+    --dark-bg: #010811;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border: rgba(0, 123, 255, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    background-color: var(--dark-bg);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed; top: 0; width: 100%; height: 300px;
+    background: radial-gradient(circle, rgba(0, 123, 255, 0.15) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Header */
+.profile-wrapper, .avatar-wrapper {
+    position: relative;
+    width: 140px;  /* Tamanho fixo */
+    height: 140px; /* Tamanho fixo igual à largura */
+    margin: 0 auto; /* Centraliza horizontalmente na página */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.profile-img, .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover; /* Não deixa a foto esticar */
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.scanner-effect, .scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Segue os 140px do wrapper */
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 3; /* Fica acima da foto */
+    pointer-events: none;
+}
+
+.scanner-line::after {
+    content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 20%;
+    background: linear-gradient(to bottom, transparent, var(--blue), transparent);
+    animation: scan 3s infinite linear;
+}
+
+@keyframes scan { 0% { top: -20%; } 100% { top: 120%; } }
+
+.online-tag { font-size: 0.8rem; color: #fff; opacity: 0.8; margin-top: 5px; display: block; }
+.brand-name { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-top: 5px; }
+.area-tag { font-size: 0.7rem; letter-spacing: 3px; color: var(--blue); font-weight: 700; margin-top: -5px; }
+
+/* Stats Row */
+.stats-row {
+    display: flex; width: 100%; gap: 10px; margin-top: 20px;
+}
+
+.stat-card {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--border);
+    padding: 15px 5px; border-radius: 15px; backdrop-filter: blur(10px);
+}
+
+.stat-card strong { display: block; font-size: 1.3rem; color: var(--blue); }
+.stat-card span { font-size: 0.7rem; color: #888; }
+
+/* Button */
+.cta-wrapper { width: 100%; margin: 30px 0; }
+.btn-primary-glow {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--blue); color: #fff; text-decoration: none;
+    padding: 22px; border-radius: 18px; font-weight: 700;
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.4);
+}
+
+/* Services */
+.services-list { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.service-item {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden; transition: 0.3s;
+}
+
+.service-top { padding: 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.service-top span { flex: 1; text-align: left; font-weight: 600; font-size: 0.95rem; }
+.service-top i { color: var(--blue); width: 20px; }
+
+.service-expanded { max-height: 0; padding: 0 20px; transition: 0.3s ease; color: #aaa; font-size: 0.85rem; text-align: left; }
+.service-item.active .service-expanded { max-height: 80px; padding-bottom: 20px; }
+
+/* Footer */
+footer { margin-top: 50px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.insta-pill {
+    display: flex; align-items: center; gap: 10px; background: var(--card-bg);
+    padding: 12px 25px; border-radius: 50px; text-decoration: none; color: #fff;
+    border: 1px solid var(--border); font-size: 0.9rem;
+}
+
+.legal-info { color: #555; font-size: 0.75rem; line-height: 1.6; }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(20px); transition: 0.8s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>André Faustino | Advogado Imobiliarista</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <main class="app-container">
+        <header class="profile-header fade-in">
+            <div class="avatar-wrapper">
+                <div class="scanner-line"></div>
+                <img src="fotos/andré-foto.jpg" alt="André Faustino" class="avatar">
+            </div>
+            <span class="online-tag">Online</span>
+            <h1 class="brand-name">André Faustino</h1>
+            <p class="area-tag">ADVOGADO IMOBILIARISTA</p>
+        </header>
+
+        <section class="stats-row fade-in">
+            <div class="stat-card">
+                <strong>10</strong>
+                <span>Anos</span>
+            </div>
+            <div class="stat-card">
+                <strong>+500</strong>
+                <span>Casos</span>
+            </div>
+            <div class="stat-card">
+                <strong>100%</strong>
+                <span>Digital</span>
+            </div>
+        </section>
+
+        <div class="cta-wrapper fade-in">
+            <a href="https://wa.link/nh2c7s" class="btn-primary-glow">
+                <i data-lucide="message-circle"></i>
+                Falar com o Especialista
+            </a>
+        </div>
+
+        <section class="services-list fade-in">
+            <div class="service-item" onclick="toggleService(this)">
+                <div class="service-top">
+                    <i data-lucide="home"></i>
+                    <span>Regularização de Imóveis</span>
+                    <i data-lucide="plus" class="plus-icon"></i>
+                </div>
+                <div class="service-expanded">
+                    Atuamos na regularização completa de escrituras, usucapião e registros imobiliários.
+                </div>
+            </div>
+
+            <div class="service-item" onclick="toggleService(this)">
+                <div class="service-top">
+                    <i data-lucide="file-text"></i>
+                    <span>Contratos e Escrituras</span>
+                    <i data-lucide="plus" class="plus-icon"></i>
+                </div>
+                <div class="service-expanded">
+                    Análise e elaboração de contratos de compra, venda e locação com total segurança jurídica.
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-area fade-in">
+            <a href="https://www.instagram.com/andrefaustino.adv" class="insta-pill">
+                <i data-lucide="instagram"></i> @andrefaustino.adv
+            </a>
+            <div class="legal-info">
+                <p>Atendimento em todo o Brasil 🇧🇷</p>
+                <p class="copyright">© 2026 Felipe Monteiro</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
